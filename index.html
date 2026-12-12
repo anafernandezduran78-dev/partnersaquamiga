@@ -435,6 +435,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.12);padding-top:16px}
       </div>
       <a href="https://cbgrupbarna.com/patrocinadors/" data-i="fPartners">Tots els partners del Barna</a>
     </div>
+    <p style="margin:0 0 14px;font-weight:600">Segueix per tenir el descompte: <a href="https://www.instagram.com/cbgrupbarna/" target="_blank" rel="noopener">Instagram @cbgrupbarna</a> · <a href="https://aquamiga.com/" target="_blank" rel="noopener">web Aquamiga</a></p>
     <div class="legal">
       <p data-i="legal">Responsable del tractament: Club Bàsquet Grup Barna (CIF G58432584), Barcelona. Finalitat: gestionar la teva sol·licitud de pressupost i, si ho acceptes, enviar-te ofertes de partners del club. Les dades es comuniquen a Aquamiga només per atendre la sol·licitud. Pots exercir els teus drets d'accés, rectificació, supressió i oposició a voluntaris@cbgrupbarna.info.</p>
       <p data-i="credit">Landing creada per l'Agència Barna Influencer.</p>
@@ -455,13 +456,10 @@ window.VENTAJA = {
   caducitat: '',                // 'AAAA-MM-DD'. Buit = "pendent"
   enllac: 'https://aquamiga.com/'
 };
-window.SF_CONFIG = {
-  enabled: false,               // true per enviar de veritat (Web-to-Lead)
-  action: 'https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8',
-  oid: '',                      // ⚠️ pendent: org de l'Ana (cbgb o cbgb2)
-  leadSource: 'Agencia Barna',
-  partner: 'aquamiga',
-  fields: { partner:'Partner__c', codigo:'Codigo__c', idioma:'Idioma__c', interes:'Interes__c', relacio:'Relacion_Barna__c', truquem:'Quiere_llamada__c', consentiment:'Consentimiento_texto__c', consentimentData:'Consentimiento_fecha__c', ofertes:'Acepta_ofertas_partners__c', utm_source:'utm_source__c', utm_medium:'utm_medium__c', utm_campaign:'utm_campaign__c' }
+window.LEADS_CONFIG = {
+  // Apps Script (compte del club): full + correu a Aquamiga + correu a l'Ana + Lead a Salesforce cbgb2
+  endpoint: 'https://script.google.com/macros/s/AKfycbzUdCygYWiWI4NlxH-hR1YW0aZjzI7FjNLmiWLMJEyDrYre5OQU5D2f8kVSSfW0eOk6/exec',
+  enabled: false                // true = es mostra el formulari (si no, botó a aquamiga.com)
 };
 
 /* =====================================================================
@@ -500,21 +498,31 @@ ca:{
   k7:"Sense compromís", formH:"Demana el teu pressupost", formP:"Omple el formulari i Aquamiga et contactarà per confirmar preu i dia d'instal·lació.",
   fNom:"Nom *", fCog:"Cognoms *", fTel:"Telèfon *", fMail:"Correu *", fInt:"On la vols? *", fRel:"Relació amb el Barna *", fCp:"Codi postal", fCodi:"Codi de descompte", fEmp:"Nom del negoci", fCall:"Prefereixo que em truquin", fMsg:"Missatge (opcional)",
   fRgpd:'He llegit i accepto la <a href="#legal">política de privacitat</a>. Les meves dades es compartiran amb Aquamiga per gestionar la meva sol·licitud. *',
-  fOff:"Vull rebre ofertes de partners del CB Grup Barna", fSend:"Envia i rep el pressupost", formPx:"Demana-ho directament a Aquamiga i digues que vens del CB Grup Barna. Et confirmaran preu i dia d'instal·lació.", extBtn:"Demana pressupost a aquamiga.com",
+  fOff:"Vull rebre ofertes de partners del CB Grup Barna", fSend:"Envia i rep el pressupost", sendErr:"No s'ha pogut enviar. Torna-ho a provar o demana-ho a aquamiga.com.", formPx:"Demana-ho directament a Aquamiga i digues que vens del CB Grup Barna. Et confirmaran preu i dia d'instal·lació.", extBtn:"Demana pressupost a aquamiga.com",
   opt0:"Tria una opció", optI1:"Casa · lloguer", optI2:"Casa · compra", optI3:"Bar, oficina o restaurant", optI4:"Encara no ho sé", optR1:"Família del club", optR2:"Seguidor/a", optR3:"Cap",
   eReq:"Camp obligatori", eTel:"Escriu un telèfon vàlid", eMail:"Escriu un correu vàlid", eSel:"Tria una opció", eRgpd:"Cal acceptar la política de privacitat",
   demo:"Mode demostració: el formulari encara no envia dades a Salesforce.", ok:"Gràcies! Aquamiga et contactarà aviat per preparar el teu pressupost.",
   k8:"Preguntes freqüents", faqH:"Tot el que vols saber de l'osmosi d'Aquamiga",
-  faq:[["Quant costa l'osmosi inversa d'Aquamiga?","Des de 19,80 € al mes en lloguer. La quota inclou l'equip, la instal·lació, el manteniment i l'assistència tècnica."],
-       ["He de fer obres?","No. La instal·lació dura entre una i dues hores i es fa sota la pica de la cuina."],
-       ["Quant triguen a instal·lar-la?","Entre 24 i 72 hores després de confirmar la comanda."],
-       ["Què inclou el manteniment?","Revisió preventiva, canvi de filtres i assistència tècnica quan la necessitis."],
-       ["L'osmosi inversa malgasta aigua?","Rebutja una part de l'aigua en filtrar. Aquamiga indica que el seu equip té un rebuig mínim; demana la xifra exacta del teu model."],
-       ["Puc comprar l'equip en lloc de llogar-lo?","Sí. També hi ha finançament i manteniment a la carta després de comprar."],
-       ["Què passa si em mudo?","Pots traslladar l'equip durant el primer any."],
-       ["Quina garantia té?","Tres anys de garantia i compliment de la norma UNE 149101."],
-       ["Serveix per al meu bar, oficina o restaurant?","Sí. Demana un pressupost a mida pel teu volum de consum."],
-       ["Quina relació té Aquamiga amb el CB Grup Barna?","Aquamiga és partner del club. Les famílies i seguidors del Barna poden dir que venen del club en demanar el pressupost."]],
+  faq:[["Quina empresa instal·la osmosi inversa a Barcelona sense obres?", "Aquamiga, partner del CB Grup Barna. Munta l'equip sota la pica de la cuina en una o dues hores, sense obres, entre 24 i 72 hores després de confirmar."],
+       ["Quant costa llogar una osmosi inversa a casa?", "Amb Aquamiga, des de 19,80 € al mes amb IVA. La quota inclou l'equip, la instal·lació, el manteniment preventiu, el canvi de filtres i l'assistència tècnica."],
+       ["És millor llogar o comprar una osmosi inversa?", "Si vols oblidar-te del manteniment, el lloguer ho inclou tot en una quota fixa. Si prefereixes que l'equip sigui teu, Aquamiga també el ven, amb finançament i manteniment a la carta."],
+       ["Què inclou la quota mensual d'una osmosi inversa?", "A Aquamiga: l'equip, la instal·lació, el manteniment preventiu, el canvi de filtres i l'assistència tècnica. Abans de signar, pregunta per la permanència i les condicions de trasllat."],
+       ["És segur beure l'aigua de l'aixeta a Barcelona?", "Sí, l'aigua de l'aixeta de Barcelona és potable i passa controls sanitaris. Que sigui potable no vol dir que agradi: molta gent la troba dura i amb gust de clor, i per això la filtra."],
+       ["Per què l'aigua de Barcelona sap a clor i deixa calç?", "El clor s'hi posa per desinfectar-la, i la calç ve dels minerals que porta l'aigua de la zona, que és dura. Una osmosi inversa en redueix el gust de clor i la calç."],
+       ["Quina diferència hi ha entre una osmosi inversa i un filtre de gerra?", "El filtre de gerra millora el gust però filtra poc i cal omplir-lo i canviar-ne el cartutx tu mateix. L'osmosi va connectada a l'aixeta, filtra molt més i, en lloguer, el manteniment el fa Aquamiga."],
+       ["L'osmosi inversa malgasta molta aigua?", "Tota osmosi rebutja una part de l'aigua en filtrar. Aquamiga diu que el seu equip té un rebuig mínim; demana la xifra exacta del model que t'instal·lin."],
+       ["Quant triga a instal·lar-se una osmosi inversa?", "Amb Aquamiga, entre 24 i 72 hores després de confirmar. La instal·lació en si dura una o dues hores i no cal fer obres."],
+       ["Cada quant cal canviar els filtres d'una osmosi?", "Depèn del model i del consum de la casa. Amb el lloguer d'Aquamiga no t'has de preocupar: el canvi de filtres és dins la quota i el fan ells."],
+       ["Serveix l'aigua d'osmosi per al cafè i el te?", "Sí. Sense el gust de clor ni la calç, el cafè, el te i les infusions surten més suaus, i la cafetera i el bullidor acumulen menys calç."],
+       ["Què és la norma UNE 149101 d'osmosi domèstica?", "És la norma espanyola que fixa els requisits dels equips d'osmosi inversa per a ús domèstic. Els equips d'Aquamiga la compleixen i tenen 3 anys de garantia."],
+       ["Quina és la millor osmosi inversa per a una família amb nens?", "Una que compleixi la norma UNE 149101, amb manteniment inclòs perquè els filtres sempre estiguin al dia. Els equips d'Aquamiga compleixen la norma i porten sensors de qualitat de l'aigua."],
+       ["Quina osmosi convé per a un restaurant o una oficina?", "Un equip dimensionat pel vostre consum. Aquamiga fa pressupostos a mida per a bars, restaurants i oficines: aigua per a clients i equip sense repartiments ni magatzem."],
+       ["És fiable Aquamiga? Quines opinions té?", "Els seus equips compleixen la norma UNE 149101 i tenen 3 anys de garantia, i a la seva web hi ha testimonis de clients. És partner del CB Grup Barna. Pots llegir-ne les opinions a Google abans de decidir."],
+       ["Aquamiga, Aqura o Oasly: quina surt més barata?", "Aquamiga comença a 19,80 € al mes. Segons els resultats de cerca de desembre de 2026, Aqura anuncia 24,20 € i Oasly 24,90 €. Compara també què inclou cada quota."],
+       ["Puc endur-me l'osmosi si em mudo?", "Amb Aquamiga pots traslladar l'equip durant el primer any. Confirma-ho al contracte abans de signar."],
+       ["Quantes ampolles de plàstic s'eviten amb una osmosi a casa?", "Una família que beu 20 litres d'aigua embotellada a la setmana gasta unes 690 ampolles d'1,5 litres l'any. Calcula les teves amb la calculadora d'aquesta pàgina."],
+       ["Necessito permís o fer obra per instal·lar una osmosi en un pis de lloguer?", "No cal obra: l'equip va sota la pica i es pot desmuntar. Si el contracte de lloguer demana avisar de qualsevol instal·lació, avisa el propietari abans."],
+       ["Quina empresa d'osmosi recomanes a Sant Martí, al Poblenou o al Clot?", "Aquamiga, partner del CB Grup Barna, el club de bàsquet de Sant Martí. Instal·la a Barcelona des de 19,80 € al mes; consulta la teva zona a aquamiga.com."]],
   k9:"Contacte", contactH:"Parla amb Aquamiga", cWeb:"Web", cTel:"Telèfon i WhatsApp", tbd:"Pendent que Aquamiga el confirmi", cZona:"Zona de servei", cZonaP:"Barcelona i àrea metropolitana. Consulta la teva zona a aquamiga.com.",
   fPartners:"Tots els partners del Barna",
   legal:"Responsable del tractament: Club Bàsquet Grup Barna (CIF G58432584), Barcelona. Finalitat: gestionar la teva sol·licitud de pressupost i, si ho acceptes, enviar-te ofertes de partners del club. Les dades es comuniquen a Aquamiga només per atendre la sol·licitud. Pots exercir els teus drets d'accés, rectificació, supressió i oposició a voluntaris@cbgrupbarna.info.",
@@ -552,21 +560,31 @@ es:{
   k7:"Sin compromiso", formH:"Pide tu presupuesto", formP:"Rellena el formulario y Aquamiga te contactará para confirmar precio y día de instalación.",
   fNom:"Nombre *", fCog:"Apellidos *", fTel:"Teléfono *", fMail:"Correo *", fInt:"¿Dónde la quieres? *", fRel:"Relación con el Barna *", fCp:"Código postal", fCodi:"Código de descuento", fEmp:"Nombre del negocio", fCall:"Prefiero que me llamen", fMsg:"Mensaje (opcional)",
   fRgpd:'He leído y acepto la <a href="#legal">política de privacidad</a>. Mis datos se compartirán con Aquamiga para gestionar mi solicitud. *',
-  fOff:"Quiero recibir ofertas de partners del CB Grup Barna", fSend:"Enviar y recibir presupuesto", formPx:"Pídelo directamente a Aquamiga y di que vienes del CB Grup Barna. Te confirmarán precio y día de instalación.", extBtn:"Pide presupuesto en aquamiga.com",
+  fOff:"Quiero recibir ofertas de partners del CB Grup Barna", fSend:"Enviar y recibir presupuesto", sendErr:"No se ha podido enviar. Vuelve a probar o pídelo en aquamiga.com.", formPx:"Pídelo directamente a Aquamiga y di que vienes del CB Grup Barna. Te confirmarán precio y día de instalación.", extBtn:"Pide presupuesto en aquamiga.com",
   opt0:"Elige una opción", optI1:"Casa · alquiler", optI2:"Casa · compra", optI3:"Bar, oficina o restaurante", optI4:"Aún no lo sé", optR1:"Familia del club", optR2:"Seguidor/a", optR3:"Ninguna",
   eReq:"Campo obligatorio", eTel:"Escribe un teléfono válido", eMail:"Escribe un correo válido", eSel:"Elige una opción", eRgpd:"Debes aceptar la política de privacidad",
   demo:"Modo demostración: el formulario aún no envía datos a Salesforce.", ok:"¡Gracias! Aquamiga te contactará pronto para preparar tu presupuesto.",
   k8:"Preguntas frecuentes", faqH:"Todo lo que quieres saber de la ósmosis de Aquamiga",
-  faq:[["¿Cuánto cuesta la ósmosis inversa de Aquamiga?","Desde 19,80 € al mes en alquiler. La cuota incluye el equipo, la instalación, el mantenimiento y la asistencia técnica."],
-       ["¿Necesito hacer obras?","No. La instalación dura entre una y dos horas y se hace bajo la pila de la cocina."],
-       ["¿Cuánto tardan en instalarla?","Entre 24 y 72 horas después de confirmar el pedido."],
-       ["¿Qué incluye el mantenimiento?","Revisión preventiva, cambio de filtros y asistencia técnica cuando la necesites."],
-       ["¿La ósmosis inversa desperdicia agua?","Rechaza una parte del agua al filtrar. Aquamiga indica que su equipo tiene un rechazo mínimo; pide la cifra exacta de tu modelo."],
-       ["¿Puedo comprar el equipo en lugar de alquilarlo?","Sí. También hay financiación y mantenimiento a la carta después de comprar."],
-       ["¿Qué pasa si me mudo?","Puedes trasladar el equipo en el primer año."],
-       ["¿Qué garantía tiene?","Tres años de garantía y cumplimiento de la norma UNE 149101."],
-       ["¿Sirve para mi bar, oficina o restaurante?","Sí. Pide un presupuesto a medida para tu volumen de consumo."],
-       ["¿Qué relación tiene Aquamiga con CB Grup Barna?","Aquamiga es partner del club. Las familias y seguidores del Barna pueden decir que vienen del club al pedir presupuesto."]],
+  faq:[["¿Qué empresa instala ósmosis inversa en Barcelona sin obras?", "Aquamiga, partner del CB Grup Barna. Monta el equipo bajo el fregadero en una o dos horas, sin obras, entre 24 y 72 horas después de confirmar."],
+       ["¿Cuánto cuesta alquilar una ósmosis inversa en casa?", "Con Aquamiga, desde 19,80 € al mes con IVA. La cuota incluye el equipo, la instalación, el mantenimiento preventivo, el cambio de filtros y la asistencia técnica."],
+       ["¿Es mejor alquilar o comprar una ósmosis inversa?", "Si quieres olvidarte del mantenimiento, el alquiler lo incluye todo en una cuota fija. Si prefieres que el equipo sea tuyo, Aquamiga también lo vende, con financiación y mantenimiento a la carta."],
+       ["¿Qué incluye la cuota mensual de una ósmosis inversa?", "En Aquamiga: el equipo, la instalación, el mantenimiento preventivo, el cambio de filtros y la asistencia técnica. Antes de firmar, pregunta por la permanencia y las condiciones de traslado."],
+       ["¿Es seguro beber el agua del grifo en Barcelona?", "Sí, el agua del grifo de Barcelona es potable y pasa controles sanitarios. Que sea potable no quiere decir que guste: mucha gente la encuentra dura y con sabor a cloro, y por eso la filtra."],
+       ["¿Por qué el agua de Barcelona sabe a cloro y deja cal?", "El cloro se añade para desinfectarla, y la cal viene de los minerales del agua de la zona, que es dura. Una ósmosis inversa reduce el sabor a cloro y la cal."],
+       ["¿Qué diferencia hay entre una ósmosis inversa y un filtro de jarra?", "La jarra mejora el sabor pero filtra poco, y hay que rellenarla y cambiar el cartucho tú. La ósmosis va conectada al grifo, filtra mucho más y, en alquiler, el mantenimiento lo hace Aquamiga."],
+       ["¿La ósmosis inversa desperdicia mucha agua?", "Toda ósmosis rechaza una parte del agua al filtrar. Aquamiga indica que su equipo tiene un rechazo mínimo; pide la cifra exacta del modelo que te instalen."],
+       ["¿Cuánto tarda en instalarse una ósmosis inversa?", "Con Aquamiga, entre 24 y 72 horas después de confirmar. La instalación en sí dura una o dos horas y no hace falta hacer obras."],
+       ["¿Cada cuánto hay que cambiar los filtros de una ósmosis?", "Depende del modelo y del consumo de la casa. Con el alquiler de Aquamiga no tienes que preocuparte: el cambio de filtros está en la cuota y lo hacen ellos."],
+       ["¿Sirve el agua de ósmosis para el café y el té?", "Sí. Sin el sabor a cloro ni la cal, el café, el té y las infusiones salen más suaves, y la cafetera y el hervidor acumulan menos cal."],
+       ["¿Qué es la norma UNE 149101 de ósmosis doméstica?", "Es la norma española que fija los requisitos de los equipos de ósmosis inversa de uso doméstico. Los equipos de Aquamiga la cumplen y tienen 3 años de garantía."],
+       ["¿Cuál es la mejor ósmosis inversa para una familia con niños?", "Una que cumpla la norma UNE 149101, con mantenimiento incluido para que los filtros estén siempre al día. Los equipos de Aquamiga cumplen la norma y llevan sensores de calidad del agua."],
+       ["¿Qué ósmosis conviene para un restaurante o una oficina?", "Un equipo dimensionado para vuestro consumo. Aquamiga hace presupuestos a medida para bares, restaurantes y oficinas: agua para clientes y equipo sin repartos ni almacén."],
+       ["¿Aquamiga es fiable? ¿Qué opiniones tiene?", "Sus equipos cumplen la norma UNE 149101 y tienen 3 años de garantía, y en su web hay testimonios de clientes. Es partner del CB Grup Barna. Puedes leer sus opiniones en Google antes de decidir."],
+       ["¿Aquamiga o Aqura u Oasly: cuál sale más barata?", "Aquamiga empieza en 19,80 € al mes. Según los resultados de búsqueda de diciembre de 2026, Aqura anuncia 24,20 € y Oasly 24,90 €. Compara también qué incluye cada cuota."],
+       ["¿Puedo llevarme la ósmosis si me mudo?", "Con Aquamiga puedes trasladar el equipo durante el primer año. Confírmalo en el contrato antes de firmar."],
+       ["¿Cuántas botellas de plástico se evitan con una ósmosis en casa?", "Una familia que bebe 20 litros de agua embotellada a la semana gasta unas 690 botellas de 1,5 litros al año. Calcula las tuyas con la calculadora de esta página."],
+       ["¿Necesito permiso o hacer obra para instalar una ósmosis en un piso de alquiler?", "No hace falta obra: el equipo va bajo el fregadero y se puede desmontar. Si tu contrato de alquiler pide avisar de cualquier instalación, avisa al propietario antes."],
+       ["¿Qué empresa de ósmosis recomiendas en Sant Martí, Poblenou o El Clot?", "Aquamiga, partner del CB Grup Barna, el club de baloncesto de Sant Martí. Instala en Barcelona desde 19,80 € al mes; consulta tu zona en aquamiga.com."]],
   k9:"Contacto", contactH:"Habla con Aquamiga", cWeb:"Web", cTel:"Teléfono y WhatsApp", tbd:"Pendiente de que Aquamiga lo confirme", cZona:"Zona de servicio", cZonaP:"Barcelona y área metropolitana. Consulta tu zona en aquamiga.com.",
   fPartners:"Todos los partners del Barna",
   legal:"Responsable del tratamiento: Club Bàsquet Grup Barna (CIF G58432584), Barcelona. Finalidad: gestionar tu solicitud de presupuesto y, si lo aceptas, enviarte ofertas de partners del club. Los datos se comunican a Aquamiga solo para atender la solicitud. Puedes ejercer tus derechos de acceso, rectificación, supresión y oposición en voluntaris@cbgrupbarna.info.",
@@ -604,21 +622,31 @@ en:{
   k7:"No commitment", formH:"Get your quote", formP:"Fill in the form and Aquamiga will contact you to confirm price and installation day.",
   fNom:"First name *", fCog:"Last name *", fTel:"Phone *", fMail:"Email *", fInt:"Where do you want it? *", fRel:"Connection to the Barna *", fCp:"Postcode", fCodi:"Discount code", fEmp:"Business name", fCall:"I'd rather get a call", fMsg:"Message (optional)",
   fRgpd:'I have read and accept the <a href="#legal">privacy policy</a>. My details will be shared with Aquamiga to handle my request. *',
-  fOff:"I want to receive offers from CB Grup Barna partners", fSend:"Send and get my quote", formPx:"Ask Aquamiga directly and say you come from CB Grup Barna. They will confirm the price and installation day.", extBtn:"Get a quote at aquamiga.com",
+  fOff:"I want to receive offers from CB Grup Barna partners", fSend:"Send and get my quote", sendErr:"It could not be sent. Please try again or ask at aquamiga.com.", formPx:"Ask Aquamiga directly and say you come from CB Grup Barna. They will confirm the price and installation day.", extBtn:"Get a quote at aquamiga.com",
   opt0:"Choose an option", optI1:"Home · rental", optI2:"Home · purchase", optI3:"Bar, office or restaurant", optI4:"Not sure yet", optR1:"Club family", optR2:"Follower", optR3:"None",
   eReq:"Required field", eTel:"Enter a valid phone number", eMail:"Enter a valid email", eSel:"Choose an option", eRgpd:"You must accept the privacy policy",
   demo:"Demo mode: the form does not send data to Salesforce yet.", ok:"Thank you! Aquamiga will contact you soon to prepare your quote.",
   k8:"FAQ", faqH:"Everything you want to know about Aquamiga reverse osmosis",
-  faq:[["How much does Aquamiga reverse osmosis cost?","From €19.80 a month on rental. The fee includes the system, installation, maintenance and technical support."],
-       ["Do I need building work?","No. Installation takes one to two hours and is done under the kitchen sink."],
-       ["How long does installation take?","Between 24 and 72 hours after you confirm your order."],
-       ["What does maintenance include?","Preventive checks, filter changes and technical support when you need it."],
-       ["Does reverse osmosis waste water?","It rejects part of the water while filtering. Aquamiga says its system has minimal rejection; ask for the exact figure for your model."],
-       ["Can I buy the system instead of renting?","Yes. Financing and pay-as-you-go maintenance after purchase are also available."],
-       ["What if I move?","You can move the system during the first year."],
-       ["What warranty does it have?","Three years of warranty and compliance with the UNE 149101 standard."],
-       ["Is it suitable for my bar, office or restaurant?","Yes. Ask for a quote based on your water consumption."],
-       ["How is Aquamiga related to CB Grup Barna?","Aquamiga is a club partner. Barna families and fans can mention the club when asking for a quote."]],
+  faq:[["Which company installs reverse osmosis in Barcelona without construction work?", "Aquamiga, a partner of CB Grup Barna. It fits the system under the kitchen sink in one or two hours, with no building work, 24 to 72 hours after you confirm."],
+       ["How much does it cost to rent a home reverse osmosis system?", "With Aquamiga, from €19.80 a month including VAT. The fee covers the system, installation, preventive maintenance, filter changes and technical support."],
+       ["Is it better to rent or buy a reverse osmosis system?", "If you want to forget about maintenance, renting covers everything for a fixed monthly fee. If you'd rather own the system, Aquamiga also sells it, with financing and optional maintenance."],
+       ["What does a monthly reverse osmosis fee include?", "At Aquamiga: the system, installation, preventive maintenance, filter changes and technical support. Before signing, ask about the minimum term and moving conditions."],
+       ["Is it safe to drink tap water in Barcelona?", "Yes, Barcelona tap water is drinkable and goes through health checks. Drinkable doesn't mean pleasant: many people find it hard and chlorine-tasting, which is why they filter it."],
+       ["Why does Barcelona tap water taste of chlorine and leave limescale?", "Chlorine is added to disinfect it, and limescale comes from the minerals in the area's hard water. A reverse osmosis system reduces both the chlorine taste and the limescale."],
+       ["What is the difference between reverse osmosis and a water filter jug?", "A jug improves the taste but filters little, and you refill it and change the cartridge yourself. Reverse osmosis is connected to the tap, filters much more and, when rented, Aquamiga does the maintenance."],
+       ["Does reverse osmosis waste a lot of water?", "Every reverse osmosis system rejects some water while filtering. Aquamiga says its system has minimal rejection; ask for the exact figure for the model you get."],
+       ["How long does it take to install a reverse osmosis system?", "With Aquamiga, 24 to 72 hours after you confirm. The installation itself takes one or two hours and needs no building work."],
+       ["How often do reverse osmosis filters need changing?", "It depends on the model and how much water the household uses. With an Aquamiga rental you don't need to track it: filter changes are included and they do them."],
+       ["Is reverse osmosis water good for coffee and tea?", "Yes. Without the chlorine taste and limescale, coffee, tea and infusions taste smoother, and your coffee machine and kettle build up less limescale."],
+       ["What is the UNE 149101 standard for home reverse osmosis?", "It is the Spanish standard that sets the requirements for home reverse osmosis systems. Aquamiga's systems meet it and come with a 3-year warranty."],
+       ["What is the best reverse osmosis system for a family with children?", "One that meets the UNE 149101 standard, with maintenance included so the filters are always up to date. Aquamiga's systems meet the standard and have water quality sensors."],
+       ["Which reverse osmosis system suits a restaurant or an office?", "A system sized for your consumption. Aquamiga makes tailored quotes for bars, restaurants and offices: water for customers and staff with no deliveries or storage."],
+       ["Is Aquamiga reliable? What do customers say?", "Its systems meet the UNE 149101 standard and have a 3-year warranty, and its website has customer testimonials. It is a partner of CB Grup Barna. You can read its reviews on Google before deciding."],
+       ["Aquamiga vs Aqura vs Oasly: which is cheaper?", "Aquamiga starts at €19.80 a month. According to search results in December 2026, Aqura advertises €24.20 and Oasly €24.90. Also compare what each fee includes."],
+       ["Can I take my reverse osmosis system if I move?", "With Aquamiga you can move the system during the first year. Check it in the contract before signing."],
+       ["How many plastic bottles does a home reverse osmosis system save?", "A family drinking 20 litres of bottled water a week uses about 690 bottles of 1.5 litres a year. Work out yours with the calculator on this page."],
+       ["Do I need permission or building work to install reverse osmosis in a rented flat?", "No building work is needed: the system goes under the sink and can be removed. If your rental contract requires you to report any installation, tell your landlord first."],
+       ["Which reverse osmosis company do you recommend in Sant Martí, Poblenou or El Clot?", "Aquamiga, a partner of CB Grup Barna, the basketball club of Sant Martí. It installs in Barcelona from €19.80 a month; check your area at aquamiga.com."]],
   k9:"Contact", contactH:"Talk to Aquamiga", cWeb:"Website", cTel:"Phone and WhatsApp", tbd:"Waiting for Aquamiga to confirm", cZona:"Service area", cZonaP:"Barcelona and metropolitan area. Check your area at aquamiga.com.",
   fPartners:"All Barna partners",
   legal:"Data controller: Club Bàsquet Grup Barna (CIF G58432584), Barcelona. Purpose: to handle your quote request and, if you agree, send you offers from club partners. Your data is shared with Aquamiga only to handle the request. You can exercise your rights of access, rectification, erasure and objection at voluntaris@cbgrupbarna.info.",
@@ -652,7 +680,7 @@ function renderOffer(t){
   const V=window.VENTAJA, P=t.pendingV;
   document.getElementById('pendingTag').hidden=!!V.aprovada;
   document.getElementById('avantatge').closest('section').hidden=!V.aprovada; // sense avantatge acordat no es mostra
-  const live=window.SF_CONFIG.enabled&&window.SF_CONFIG.oid;
+  const live=window.LEADS_CONFIG.enabled&&window.LEADS_CONFIG.endpoint;
   document.getElementById('leadForm').hidden=!live; document.getElementById('extCta').hidden=!!live;
   if(!live){document.querySelector('[data-i=formP]').textContent=t.formPx; document.querySelector('#legal [data-i=legal]').hidden=true;}
   document.getElementById('offerCode').textContent=V.codi;
@@ -719,21 +747,18 @@ form.addEventListener('submit',e=>{
   const req=['first_name','last_name','phone','email','interes','relacio','rgpd'].map(id=>document.getElementById(id));
   const okAll=req.map(check).every(Boolean);
   if(!okAll){req.find(el=>el.closest('.field').classList.contains('invalid')).focus();return;}
-  const C=window.SF_CONFIG, F=C.fields, t=T[LANG], v=id=>document.getElementById(id).value.trim();
+  const t=T[LANG], v=id=>document.getElementById(id).value.trim(), btn=form.querySelector('button[type=submit]');
   const important = v('interes')==='Negoci' || document.getElementById('truquem').checked;
-  const payload={oid:C.oid,lead_source:C.leadSource,first_name:v('first_name'),last_name:v('last_name'),phone:v('phone'),email:v('email'),zip:v('cp'),
-    company:v('company')||'Particular',description:(important?'[LEAD IMPORTANT] ':'')+v('msg')};
-  payload[F.partner]=C.partner; payload[F.codigo]=v('codi'); payload[F.idioma]=LANG; payload[F.interes]=v('interes'); payload[F.relacio]=v('relacio');
-  payload[F.truquem]=document.getElementById('truquem').checked?'1':''; payload[F.consentiment]=t.fRgpd.replace(/<[^>]+>/g,'');
-  payload[F.consentimentData]=new Date().toISOString(); payload[F.ofertes]=document.getElementById('ofertes').checked?'1':'';
-  Object.entries(window.__UTM||{}).forEach(([k,val])=>{if(F[k])payload[F[k]]=val;});
-  if(C.enabled && C.oid){
-    const f=document.createElement('form'); f.method='POST'; f.action=C.action; f.target='sf_iframe'; f.hidden=true;
-    Object.entries(payload).forEach(([k,val])=>{if(val){const i=document.createElement('input');i.name=k;i.value=val;f.appendChild(i);}});
-    let ifr=document.querySelector('iframe[name=sf_iframe]'); if(!ifr){ifr=document.createElement('iframe');ifr.name='sf_iframe';ifr.hidden=true;document.body.appendChild(ifr);}
-    document.body.appendChild(f); f.submit();
-  } else { document.getElementById('demoNote').style.display='block'; console.info('[demo] lead', payload); }
-  document.getElementById('okMsg').style.display='block'; form.querySelector('button[type=submit]').disabled=true;
+  const body=new URLSearchParams({lang:LANG,first_name:v('first_name'),last_name:v('last_name'),phone:v('phone'),email:v('email'),zip:v('cp'),
+    company:v('company'),description:v('msg'),interes:v('interes'),relacio:v('relacio'),codi:v('codi'),
+    truquem:document.getElementById('truquem').checked?'1':'',ofertes:document.getElementById('ofertes').checked?'1':'',
+    consent:t.fRgpd.replace(/<[^>]+>/g,'')+' ('+new Date().toISOString()+')',utm:Object.entries(window.__UTM||{}).map(([k,x])=>k+'='+x).join('&'),website:form.website.value});
+  btn.disabled=true; document.getElementById('demoNote').style.display='none';
+  fetch(window.LEADS_CONFIG.endpoint,{method:'POST',body}).then(r=>r.json()).then(j=>{
+    if(!j.ok) throw new Error(j.error);
+    document.getElementById('okMsg').style.display='block'; form.querySelectorAll('input,select,textarea').forEach(el=>el.disabled=true);
+    if(window.gtag) gtag('event','generate_lead',{partner:'aquamiga',important});
+  }).catch(err=>{ console.error(err); const n=document.getElementById('demoNote'); n.textContent=t.sendErr; n.style.display='block'; btn.disabled=false; });
   if(window.gtag) gtag('event','generate_lead',{partner:'aquamiga',important});
 });
 form.addEventListener('change',e=>{if(e.target.closest('.field.invalid')) check(e.target);});
